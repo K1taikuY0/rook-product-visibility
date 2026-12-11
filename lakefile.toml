@@ -1,0 +1,7 @@
+name = "RookProductVisibility"
+version = "1.0.0"
+defaultTargets = ["RookProductVisibility"]
+
+[[lean_lib]]
+name = "RookProductVisibility"
+roots = ["PrimeColoring", "RookProductVisibility"]

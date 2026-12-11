@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\dmv}{\chi_{\mu_2}}
+\newcommand{\cart}{\mathbin{\square}}
+\newcommand{\Rook}{\mathop{R}}
+\hypersetup{pdftitle={Rook-graph counterexamples to a domination bound for distance mutual-visibility coloring}}
+
+\begin{document}
+\begin{center}
+{\LARGE Rook-graph counterexamples to a domination bound\\[3pt]
+for distance mutual-visibility coloring\par}
+\medskip
+11 December 2026
+\end{center}
+
+\begin{abstract}
+Babu, Bre\v{s}ar, Lakshmanan and Samadi asked whether the
+$2$-packing numbers in their Cartesian-product lower bound for
+$2$-distance mutual-visibility coloring can be replaced by domination
+numbers. We give a $98$-vertex counterexample. More generally, for
+each prime $p\ge 3$, the edge graph and the $p^2$-by-$p^2$ rook graph
+give a product that is colorable with $2p$ colors, while the proposed
+lower bound is at least $p^2$. Thus the difference and ratio are both
+unbounded. The counterexample and the infinite family are formalized
+in Lean~4.
+\end{abstract}
+
+\section{The proposed bound}
+
+A $2$-distance mutual-visibility coloring of a graph is a coloring
+such that each pair of distinct vertices with the same color admits a
+shortest path of length at most two whose internal vertices have a
+different color. Let $\dmv(G)$ be the fewest colors in such a coloring
+of $G$. Write $\gamma(G)$ for the domination number and $\rho_2(G)$
+for the largest number of pairwise disjoint closed neighborhoods
+of vertices in $G$.
+
+Babu et al. proved the sharp lower bound
+\[
+ \dmv(G\cart H) \ge
+ \max\{\dmv(G)\rho_2(H),\dmv(H)\rho_2(G)\}.
+\]
+They asked whether every pair of connected graphs satisfies the
+following strengthening \cite[Theorem~15 and Section~8]{babu}.
+\begin{equation}
+ \dmv(G\cart H) \ge
+ \max\{\dmv(G)\gamma(H),\dmv(H)\gamma(G)\}.
+ \label{eq:proposed}
+\end{equation}
+
+Let $\Rook(n)=K_n\cart K_n$. Its vertices are the cells of an
+$n$-by-$n$ board. Two distinct cells are adjacent when they share a row
+or a column.
+
+\begin{theorem}\label{thm:family}
+For every prime $p$ and every integer $1\le n\le p^2$, we have
+\[
+ \gamma(\Rook(n))=n, \qquad
+ \dmv(K_2\cart\Rook(n))\le 2p.
+\]
+In particular, \eqref{eq:proposed} fails whenever $2p<n\le p^2$.
+\end{theorem}
+
+\begin{proof}
+Any set of fewer than $n$ cells misses a row and a column. Their
+intersection is undominated. The $n$ diagonal cells dominate every
+row, so $\gamma(\Rook(n))=n$.
+
+Label the rows and columns injectively by elements of $\mathbb F_p^2$.
+Give the cell with row $(a,b)$ and column $(c,d)$ color $b+d-ac$ in
+$\mathbb F_p$. Two distinct rows $(a,b),(a',b')$ and two distinct
+columns $(c,d),(c',d')$ cannot form a monochromatic rectangle.
+Indeed, the alternating sum of its four colors would give
+$(a-a')(c-c')=0$. If $a=a'$, equality of the colors in one column
+gives $b=b'$. If $c=c'$, equality of the colors in one row gives
+$d=d'$. Both possibilities contradict distinctness of the labels.
+
+Consider two cells of the same color. If they share a row or a column,
+they are adjacent. Otherwise they are opposite corners of a rectangle.
+At least one of the other two corners has a different color, and that
+corner lies on a shortest path of length two between them. The coloring
+therefore uses at most $p$ colors for $\Rook(n)$.
+
+Use disjoint copies of this palette in the two $\Rook(n)$ layers of
+$K_2\cart\Rook(n)$. Every same-color pair lies in a single layer, and
+the paths just described retain their lengths in the product. Therefore
+$\dmv(K_2\cart\Rook(n))\le 2p$. Since $\dmv(K_2)=1$, the first term
+on the right of \eqref{eq:proposed} is $n$, which gives the strict
+inequality when $n>2p$.
+\end{proof}
+
+\section{A concrete counterexample}
+
+Take $p=3$ and $n=7$. The following matrix gives the colors on one
+layer of $K_2\cart\Rook(7)$. Rows and columns are indexed by $0$ through
+$6$, with the two digits of each index taken in base~3. Add $3$ to
+each entry to obtain the coloring in the other layer.
+
+\begin{center}
+\begin{tabular}{@{}r|*{7}{c}@{}}
+\toprule
+& 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+0 & 0 & 1 & 2 & 0 & 1 & 2 & 0 \\
+1 & 1 & 2 & 0 & 1 & 2 & 0 & 1 \\
+2 & 2 & 0 & 1 & 2 & 0 & 1 & 2 \\
+3 & 0 & 1 & 2 & 2 & 0 & 1 & 1 \\
+4 & 1 & 2 & 0 & 0 & 1 & 2 & 2 \\
+5 & 2 & 0 & 1 & 1 & 2 & 0 & 0 \\
+6 & 0 & 1 & 2 & 1 & 2 & 0 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The product has $2\cdot 7^2=98$ vertices and the right-hand side of
+\eqref{eq:proposed} is $7$. Its first term is $7$, and its second
+is at most $3$ because $\gamma(K_2)=1$ and the displayed coloring of
+$\Rook(7)$ has three colors.
+
+Taking $n=p^2$ gives a difference of at least $p^2-2p$ and a ratio
+of at least $p/2$ between the proposed lower bound and the chromatic
+number of the product. There are arbitrarily large primes. In
+contrast, $\rho_2(\Rook(n))=1$ for every $n\ge 1$, since the
+rook graph has diameter at most two and every two closed neighborhoods
+intersect.
+
+\section{Formalization and independent check}
+
+Lean~4 checks the concrete example (\texttt{counterexample\_98}),
+the prime family (\texttt{prime\_family}), and the unbounded gap
+(\texttt{unbounded\_gap}) using only the standard library.
+The proof models the rook board with pairs
+of finite indices and the edge factor with Booleans. It proves the
+residue calculation for arbitrary prime moduli, the exact domination
+number of the rook graph, and the existence of arbitrarily large
+primes. The independent Python program verifies the six-color
+assignment against the adjacency relation on all $98$ vertices.
+
+Earlier work on mutual-visibility colorings connects rook graphs
+with rectangle-free colorings and establishes bounds of order
+$\sqrt{n}$ for square boards \cite[Theorem~3.2]{klar}. The explicit
+construction above gives the count needed for the $98$-vertex
+example and a witness that can be checked in Lean.
+
+\paragraph{Disclosure.}
+This research note and formalization were developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{babu}
+S.\ Babu, B.\ Bre\v{s}ar, A.\ Lakshmanan S., and B.\ Samadi.
+\newblock Distance mutual-visibility coloring: relations with
+(total) domination, exact distance graphs and graph products.
+\newblock arXiv:2510.10284v1, 2025.
+\newblock \url{https://arxiv.org/abs/2510.10284v1}.
+
+\bibitem{klar}
+S.\ Klav\v{z}ar, D.\ Kuziak, J. C.\ Valenzuela-Tripodoro, and I. G.\ Yero.
+\newblock Coloring the vertices of a graph with mutual-visibility property.
+\newblock \emph{Open Mathematics} 23 (2025), 20250193.
+\newblock \url{https://doi.org/10.1515/math-2025-0193}.
+\end{thebibliography}
+
+\end{document}
